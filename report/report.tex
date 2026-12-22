@@ -1,0 +1,854 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % scalable fonts with complete glyphs in every viewer
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+% lines with long names: stretch them to avoid overfull boxes and tolerate the
+% slight resulting slack without an underfull warning
+\setlength{\emergencystretch}{3em}
+\hbadness=3000
+\clubpenalty=10000
+\widowpenalty=10000
+
+%==============================================================================
+\title{\vspace{-1.2cm}\textbf{Generalized assignment problem for first-mile logistics}\\[6pt]
+       \normalsize Heuristics, lower bounds and exact methods, and an extension to facility location}
+\author{Lucas Allara\\[2pt]
+  \small Algorithm Design and Computational Applications in Business\\
+  \small Universidad Torcuato Di Tella}
+\date{\small December 2026}
+
+%==============================================================================
+\begin{document}
+\maketitle
+
+%==============================================================================
+\section{Introduction}
+%==============================================================================
+With the growth of e-commerce, logistics companies try to lower the cost of the first mile, the
+trip of each parcel from the seller to the network of the company. A small seller does not get a
+pickup visit. Instead, the seller takes the parcels to a warehouse, a shop of the network that keeps
+them until the company collects them together.
+
+ThunderPack, the company of this case, works today in a decentralized way. Each seller chooses a
+warehouse and may change it without notice, which wastes capacity during demand peaks such as Black
+Friday and causes complaints and extra costs. The company is considering a centralized mode, in
+which each seller has a fixed warehouse, the capacities are respected and the total distance
+traveled is as small as possible. The plan raises three questions. The first is whether the current
+network has enough capacity for every seller, and the second whether the sellers can be assigned at
+a reasonable distance. The third is whether a tool can deliver good assignments within a few
+minutes, so that it can be used during the peaks.
+
+The problem is a generalized assignment problem (GAP), which is NP-hard. The work started as a
+course project on heuristics for the real instance, which has 1100 sellers and 310 warehouses, with
+constructive heuristics, local search and metaheuristics. Heuristic solutions can only be compared
+with each other. Lower bounds and exact methods came next, to measure how far each solution is from
+the optimum, and the experiments added the 57 benchmark instances of the problem. A search by
+targets followed, to close the instances that the other methods left open. Finally, the code was
+extended to single-source capacitated facility location, in which each warehouse also has a fixed
+cost and the problem also decides which warehouses to use.
+
+%==============================================================================
+\section{The problem}
+%==============================================================================
+\subsection{Assignment of sellers to warehouses}\label{sec:gap}
+The data are a set $N=\{1,\dots,n\}$ of sellers and a set $M=\{1,\dots,m\}$ of warehouses.
+Warehouse $i$ has capacity $b_i$, and seller $j$ takes up $d_{ij}$ units of it when assigned to
+$i$, at a cost $c_{ij}$ that at ThunderPack is the distance traveled by $j$. In the real instance
+the demand of a seller does not depend on the warehouse, while in the benchmark instances it does.
+
+The capacities may not allow an assignment of every seller, so the model lets a seller stay
+unassigned, which the binary variable $u_j$ indicates, at a penalty $p=3\max_{i,j}c_{ij}$. Since
+$p$ exceeds every cost, a seller is always better placed in a warehouse with room than left out.
+With $x_{ij}=1$ when $j$ goes to $i$, the compact model is
+\begin{align}
+  \min\quad & \sum_{i\in M}\sum_{j\in N} c_{ij}\,x_{ij} + p\sum_{j\in N} u_j \label{eq:gap}\\
+  \text{s.t.}\quad & \sum_{i\in M} x_{ij} + u_j = 1 && j\in N, \label{eq:assign}\\
+  & \sum_{j\in N} d_{ij}\,x_{ij} \le b_i && i\in M, \label{eq:cap}\\
+  & x_{ij},\,u_j\in\{0,1\} && i\in M,\ j\in N. \nonumber
+\end{align}
+Constraint \eqref{eq:assign} gives each seller one warehouse at most, and \eqref{eq:cap} respects
+the capacities. Without the assignment constraints the problem splits into one knapsack problem per
+warehouse, and that structure is what the lower bounds and the exact methods exploit.
+
+\subsection{Instances}
+The benchmark has five groups (Table~\ref{tab:groups}). Groups $a$ and $b$ come from the
+OR-Library~\cite{beasley1990} and groups $c$, $d$ and $e$ from the site of Mutsunori Yagiura,
+where the instances of types $c$ and $d$ with up to 200 sellers are those of the OR-Library. The
+real instance has a total capacity of $15{,}235$ and a total demand of $10{,}707$, so the demand is
+$0.70$ of the capacity, with demands between 5 and 19 units and capacities between 20 and 250.
+
+\begin{table}[ht]
+\centering
+\caption{Instance groups of the GAP, with the number of instances whose optimum is proven at the
+end of the work.}
+\label{tab:groups}
+\small
+\begin{tabular}{l r r r l r}
+\toprule
+Group & Instances & $m$ & $n$ & Source & Optimum proven \\
+\midrule
+$a$ & 6  & 5--20 & 100--200  & OR-Library & 6 \\
+$b$ & 6  & 5--20 & 100--200  & OR-Library & 6 \\
+$c$ & 15 & 5--80 & 100--1600 & OR-Library and Yagiura & 11 \\
+$d$ & 15 & 5--80 & 100--1600 & OR-Library and Yagiura & 3 \\
+$e$ & 15 & 5--80 & 100--1600 & Yagiura & 15 \\
+real & 1 & 310 & 1100 & ThunderPack & 1 \\
+\midrule
+Total & 58 & & & & 42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Facility location}\label{sec:fl}
+In the single-source capacitated facility location problem each warehouse also has a fixed cost
+$f_i$, which is paid when the warehouse serves at least one seller, and the demand $d_j$ of a seller
+is the same in every warehouse. With $y_i=1$ when warehouse $i$ is open, the model becomes
+\begin{align}
+  \min\quad & \sum_{i\in M} f_i\,y_i + \sum_{i\in M}\sum_{j\in N} c_{ij}\,x_{ij} + p\sum_{j\in N} u_j \label{eq:fl}\\
+  \text{s.t.}\quad & \sum_{i\in M} x_{ij} + u_j = 1 && j\in N, \nonumber\\
+  & \sum_{j\in N} d_j\,x_{ij} \le b_i\,y_i && i\in M, \label{eq:flcap}\\
+  & x_{ij} \le y_i && i\in M,\ j\in N, \label{eq:xy}\\
+  & x_{ij},\,u_j,\,y_i\in\{0,1\} && i\in M,\ j\in N. \nonumber
+\end{align}
+A closed warehouse has no capacity by \eqref{eq:flcap}. Constraint \eqref{eq:xy} follows from
+\eqref{eq:flcap} in integer solutions, but it strengthens the linear relaxation. The penalty is now
+$p=1+\sum_i f_i+\sum_j\max_i c_{ij}$, which exceeds the cost of any solution that assigns every
+seller, so such a solution is always better than one that leaves a seller out.
+
+Three sets of benchmark instances are used (Table~\ref{tab:flsets}). The reference values of the
+first two are the optima reported by Guastaroba and Speranza~\cite{guastaroba2014}. Those of TB4
+come from Kong~\cite{kong2021}, who gives the optimum or a lower bound together with the best known
+solution, and on 18 of the 45 instances the two differ.
+
+\begin{table}[ht]
+\centering
+\caption{Instance sets of facility location.}
+\label{tab:flsets}
+\small
+\begin{tabular}{l r r r l}
+\toprule
+Set & Instances & $m$ & $n$ & Reference value \\
+\midrule
+Holmberg, Rönnqvist and Yuan~\cite{holmberg1999} & 71 & 10--30 & 50--200 & optimum \\
+Yang, Chu and Chen~\cite{yang2012} & 20 & 30--80 & 200--400 & optimum \\
+TB4 of Gadegaard, Klose and Nielsen~\cite{gadegaard2018} & 45 & 50--60 & 100--300 & optimum or lower bound \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Methods}
+%==============================================================================
+All the methods are written in C++ and share the representation of a solution. The exact methods
+use SCIP~\cite{scip} as integer solver, and some linear programs are solved with HiGHS~\cite{highs}.
+
+\subsection{Heuristics}\label{sec:heur}
+Two constructive heuristics build the first solutions. The nearest neighbor goes through the sellers
+in order and gives each one the closest warehouse with room. The regret heuristic of Martello and
+Toth~\cite{martello1981} assigns first the seller that loses the most by not getting its best
+warehouse now, measured by the difference between its best and its second-best warehouse. That
+difference was tried with the cost $c_{ij}$, the demand $d_{ij}$ and the relative demand
+$d_{ij}/b_i$, and the best constructive solution is the cheapest of the four.
+
+The local search uses two basic moves, the relocation of a seller to another warehouse and the swap
+of two sellers between two warehouses, each with a version that applies up to ten such moves between
+the same pair of warehouses. The basic moves were tried with first and with best improvement. Three
+more operators help when capacity is scarce. One places the unassigned sellers, another makes room
+for a seller by moving a seller of a full warehouse elsewhere, and a cyclic exchange rotates three
+sellers among three warehouses, which frees room where no move between two warehouses can. The VND
+applies these neighborhoods in a fixed order until none of them improves the solution.
+
+Two metaheuristics run the VND inside. The ILS perturbs the best solution with random relocations
+and swaps, applies the VND and keeps the result if it is cheaper. The LNS instead removes a number
+of random sellers and lets the VND insert them again. A tabu search based on Yagiura, Ibaraki and
+Glover~\cite{yagiura2004} is meant for the tightest instances, where every improvement first needs
+room in a full warehouse. It moves through assignments that exceed the capacities, with a penalty per
+unit of excess whose weight grows while a warehouse stays overloaded, and it uses ejection chains,
+in which a seller enters a warehouse and pushes another one to a third.
+
+\subsection{Lower bounds}\label{sec:bounds}
+A lower bound $LB$ is a value that no solution can beat. It gives the gap of a solution $s$ of cost
+$f(s)$ in \eqref{eq:gap}, namely $(f(s)-LB)/LB$, and it lets the exact methods discard the parts of
+the problem that only hold worse solutions. The gaps of this report use the best bound known for
+each instance.
+
+Replacing $x_{ij},u_j\in\{0,1\}$ by $x_{ij},u_j\in[0,1]$ gives the linear relaxation. Its basic
+solutions split at most $m$ sellers among several warehouses (Benders and van
+Nunen~\cite{benders1983}), since the program has $n+m$ constraints and each seller needs a positive
+variable. The LP rounding keeps the other sellers in place, inserts the split ones where they fit
+and applies the VND. The rounding of Shmoys and Tardos~\cite{shmoys1993} was also tried. It
+guarantees a cost no larger than the bound but may exceed each capacity by up to one demand. Two
+families of cuts were added to the relaxation, the cover inequalities, by which a set of sellers that
+does not fit in a warehouse cannot go there in full, and the exact separation of the knapsack of
+each warehouse of Avella, Boccia and Vasilyev~\cite{avella2010}.
+
+Relaxing instead the assignment constraints \eqref{eq:assign} with a price $\lambda_j$ per seller
+(Fisher, Jaikumar and Van Wassenhove~\cite{fisher1986}) splits the problem into one knapsack per
+warehouse, which gives the lower bound
+\[
+  L(\lambda) \;=\; \sum_{j\in N}\lambda_j \;-\; \sum_{i\in M} KP_i(\lambda) \;+\; \sum_{j\in N}\min(0,\ p-\lambda_j)
+\]
+for every $\lambda$, where $KP_i(\lambda)$ is the largest value of $\sum_j(\lambda_j-c_{ij})$ over
+the sets of sellers that fit in warehouse $i$. The subgradient method adjusts the prices, raising
+that of the sellers that end up in no knapsack and lowering that of those in several. The knapsacks
+are almost a solution, and the Lagrangian heuristic turns them into one by leaving each repeated
+seller in its cheapest warehouse and inserting the missing ones.
+
+The best value of $L(\lambda)$ equals the linear relaxation of the formulation of the
+branch-and-price (Section~\ref{sec:exact}). On the large instances that linear program is highly
+degenerate and the simplex method barely moves. It was also solved with HiGHS, by simplex and by
+interior point. The same bound was computed with a bundle method~\cite{briant2008}, which
+maximizes $L$ with a quadratic term that keeps each step close to the best point found so far.
+
+\subsection{Exact methods}\label{sec:exact}
+The first exact method is the compact model \eqref{eq:gap} in SCIP, started from the best heuristic
+solution. Lagrangian variable fixing reduces it beforehand. The knapsacks of a warehouse with a
+seller forced in and forced out, at the prices $\lambda$, give a lower bound for the solutions that
+use the pair and another for those that do not. When the first bound exceeds the cost
+of the best known solution, the pair is discarded, and when the second does, the seller is fixed to
+the warehouse. Two dynamic programs, forward and backward over the sellers, give all those
+knapsacks at the cost of one per warehouse. The better the known solution, the more pairs are
+discarded, so re-fixing repeats the check inside SCIP after every new incumbent. Posta, Ferland and
+Michelon~\cite{posta2012} solve the GAP exactly with a similar fixing.
+
+The branch-and-price of Savelsbergh~\cite{savelsbergh1997} chooses for each warehouse a set of
+sellers that fits in it. Since there are too many sets, only useful ones are generated. With the
+duals of the linear program as profits, the best new set of a warehouse is again a knapsack, and the
+search branches on whether a seller goes to a warehouse. The implementation adds stabilization,
+strong branching, a heuristic on the generated sets and the fixing at every node.
+
+Two heuristics use SCIP. The MIP-LNS is an LNS whose repair step frees the sellers of a group of
+nearby warehouses and lets SCIP reassign them within 5\,s, with the rest fixed. The portfolio runs
+the LP rounding and the Lagrangian heuristic, then the tabu search from the better of the two, and
+finally the MIP-LNS, all within one time budget.
+
+The search by targets of Posta, Ferland and Michelon~\cite{posta2012} turns the optimization into a
+sequence of decision problems. For $T=\lceil LB\rceil$, $T+1$ and so on, fixing against $T+1$
+discards most of the pairs, and the reduced instance is asked for a solution of cost at most $T$.
+With integer costs, the first solution found is optimal, and a target with no solution raises the
+lower bound to $T+1$. Each decision problem goes at the same time to SCIP and to the
+branch-and-price with fixing at every node, and the first of the two that decides stops the other.
+The portfolio of heuristics runs once, with a fifth of the time, on the first reduced instance that
+the fixing leaves undecided.
+
+\subsection{Extension to facility location}\label{sec:flmethods}
+Every method above also runs with fixed costs, except the shadow prices of the capacities. The
+heuristics count the fixed costs, so the first seller that enters an empty warehouse pays $f_i$.
+The local search also closes a warehouse, opens one and swaps an open warehouse for a closed
+one. The VND adds the multi-exchange of Ahuja, Orlin, Pallottino, Scaparra and
+Scutellà~\cite{ahuja2004}, which looks for cycles and paths of moves in an improvement graph. A path
+can end at an empty warehouse, which then opens, and start at a warehouse that loses its only
+seller, which then closes. In the Lagrangian bound and in the branch-and-price the knapsack of each
+warehouse includes its fixed cost, and the branch-and-price branches first on the opening of the
+warehouses.
+
+The compact model \eqref{eq:fl} adds a constraint by which the open warehouses and the unassigned
+sellers cover the total demand, and SCIP branches first on $y$. It also separates cover
+inequalities of one or two warehouses, translated by $y$ as in Gadegaard, Klose and
+Nielsen~\cite{gadegaard2018}. For one warehouse $i$ and a set $C$ of sellers that does not fit in
+it, the cover reads $\sum_{j\in C}x_{ij}\le(|C|-1)\,y_i$. When it is at least as violated, a lifted
+version is added instead, whose coefficients for the sellers outside $C$ come from sequential
+up-lifting (Gu, Nemhauser and Savelsbergh~\cite{gu1998}). The branch-and-price can add the same
+covers to its master at the root, as rows whose duals enter the knapsacks, which makes it a
+branch-and-cut-and-price with cuts at the root only. That option is off by default, for the reason
+given in Section~\ref{sec:flres}.
+
+Cut-and-solve (Climer and Zhang~\cite{climer2006}), as Yang, Chu and Chen~\cite{yang2012} and
+Gadegaard, Klose and Nielsen~\cite{gadegaard2018} apply it to this problem, alternates two problems.
+The dense problem keeps $y$ integer and relaxes $x$, and its optimum bounds every solution not
+explored yet. The sparse problem keeps only the warehouses that the dense optimum opens, forces open
+those that the others cannot do without, and is solved with the fixing and SCIP. A piercing cut,
+which asks the dense problem to open some warehouse closed in its last optimum, then removes the
+region just explored. The method stops when the dense problem has nothing cheaper than the
+incumbent.
+
+The semi-Lagrangian ascent of Beltran, Tadonki and Vial~\cite{beltran2006} relaxes with a
+multiplier $\mu$ the requirement that every seller is assigned. The result is the same model with
+penalty $\mu$, whose optimum is a lower bound that grows with $\mu$ and equals the optimum for a
+large enough $\mu$. In that model the pairs with $c_{ij}\ge\mu$ can be dropped. Each subproblem is
+solved with SCIP. An optimum that assigns every seller is optimal. Otherwise it is completed and
+improved with the VND, and $\mu$ rises.
+
+Two heuristics solve restricted versions of the compact model. Kernel search (Guastaroba and
+Speranza~\cite{guastaroba2014}) starts from a kernel of promising warehouses and adds the others in
+buckets. Here the warehouses are ranked by their Lagrangian reduced cost $f_i-KP_i(\lambda)$
+instead of the linear relaxation. The kernel holds the warehouses open in the start and those with
+negative reduced cost, and the others form at most ten buckets. The kernel alone is solved first and
+then the kernel with each bucket, and the warehouses of a bucket that an improving solution uses
+join the kernel. The corridor method (Caserta and Voß~\cite{caserta2020}) restricts the model to
+the solutions that open or close at most $w$ warehouses with respect to the incumbent. The width $w$
+starts at 2 and grows by 2 when the corridor holds nothing better, and an improvement moves the
+corridor to the new incumbent.
+
+%==============================================================================
+\section{Results}\label{sec:results}
+%==============================================================================
+\subsection{Setup}
+The experiments ran on an AMD Ryzen 9 8945HX with 32\,GB of memory under Linux, with g++ 16.2 at
+\texttt{-O2}, SCIP 10.1 and HiGHS 1.15. Several instances ran at a time, so the times depend on the
+load. The constructive heuristics and the local search are deterministic, and the metaheuristics
+were averaged over five seeds, with 2\,s up to 200 sellers, 10\,s up to 900 and 60\,s above. The
+exact methods had 600\,s per instance unless stated otherwise. Every solution reported was checked
+for feasibility and cost, and the exact methods were tested against brute force on small random
+instances. The experiments are numbered E1 to E17 in the code, and each table and figure gives its
+number.
+
+\subsection{Heuristics}\label{sec:heurres}
+The constructive heuristics guided by the cost leave hundreds or thousands of sellers unassigned in
+groups $b$ to $e$, where the penalty dominates the cost (E1). The regret heuristic guided by the
+demand assigns every seller, at a higher cost, and is the best start from $b$ to $e$, still between
+53 and 692\,\% above the bound on average (Table~\ref{tab:gaps}). On the real instance the regret
+heuristic guided by the cost is the best start, $5.65\,\%$ above the bound.
+
+\begin{table}[ht]
+\centering
+\caption{Mean gap (\%) of each method by group, against the best lower bound known before the
+search by targets (E10). The ILS, the LNS and the MIP-LNS give the mean over five seeds, and SCIP
+and the branch-and-price stop at 600\,s.}
+\label{tab:gaps}
+\small
+\begin{tabular}{l r r r r r r r}
+\toprule
+Method & $a$ & $b$ & $c$ & $d$ & $e$ & real & All \\
+\midrule
+Best constructive & 0.01 & 52.92 & 109.15 & 66.36 & 691.59 & 5.65 & 229.82 \\
+Best constructive and VND & 0.01 & 3.01 & 3.73 & 5.10 & 218.56 & 2.34 & 59.16 \\
+ILS & 0.00 & 0.33 & 0.99 & 2.85 & 119.69 & 0.83 & 31.99 \\
+LNS & 0.01 & 0.31 & 0.98 & 2.98 & 125.59 & 0.81 & 33.55 \\
+\midrule
+LP rounding and VND & 0.00 & 0.36 & 0.55 & 1.02 & 2.52 & 1.75 & 1.13 \\
+Lagrangian heuristic and VND & 0.00 & 0.14 & 0.25 & 0.99 & 0.95 & 0.03 & 0.58 \\
+LNS from the Lagrangian heuristic & 0.00 & 0.10 & 0.13 & 1.35 & 0.93 & 0.01 & 0.63 \\
+MIP-LNS & 0.00 & 0.09 & 0.13 & 1.46 & 0.59 & 0.00 & 0.57 \\
+\midrule
+SCIP with fixing & 0.00 & 0.00 & 0.06 & 0.58 & 0.42 & 0.00 & 0.27 \\
+Branch-and-price with fixing & 0.00 & 0.00 & 0.08 & 0.50 & 0.26 & 0.00 & 0.22 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+From the nearest neighbor and from the regret heuristic guided by the cost, no relocation improves,
+since those solutions already give each seller its cheapest warehouse with room (E2). From the regret
+heuristic guided by the demand, every operator improves the cost by 36 to 48\,\% on average. In the
+swap, first improvement does better than best improvement, $48.0$ against $38.4\,\%$, in half the
+time. The full VND lowers the mean gap from 53 to 3\,\% in $b$, from 109 to 4\,\% in $c$ and from 66
+to 5\,\% in $d$ (E3). In $e$ it ends above the swap alone and takes up to 383\,s, so there the order
+of the neighborhoods matters.
+
+The ILS is little sensitive to the strength of its perturbation, and the LNS works best removing 20
+sellers on instances of up to 900 sellers and 100 on the larger ones (E4). The two end on par, the
+ILS with the better mean on 30 instances and the LNS on 22 (E5). They stay within 1\,\% of the bound
+in $a$, $b$, $c$ and the real instance and about 3\,\% above it in $d$. In $e$ they end far above
+it, and on several of its instances the VND of the start takes longer than the whole budget. Measured against the
+best solution found rather than a bound, their mean gap did not exceed 9\,\% in any group, so
+without the bounds the distance in $e$ could not be seen.
+
+The start weighs more than any parameter (E8, E9). The MIP-LNS was tuned with 27 combinations
+of start, destruction and size on five instances. From the Lagrangian heuristic its mean gap stayed
+between $0.01$ and $1.1\,\%$, while from the best constructive solution it reached 234\,\% on
+e15900. With the same budget, the LNS started from the Lagrangian heuristic lowers the
+mean gap of $e$ from $125.6$ to $0.93\,\%$ and that of the real instance from $0.81$ to
+$0.015\,\%$ (Figure~\ref{fig:true_gaps}). The MIP-LNS adds a smaller improvement in $b$, $e$ and
+the real instance, where it finds the optimum with four of the five seeds, and falls slightly behind
+in $d$. The Lagrangian heuristic with the VND alone, in a few seconds, stays $0.58\,\%$ above the
+bound on average.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_true_gaps.png}
+\caption{Mean gap over five seeds, with the same budget, of the LNS, the LNS started from the
+Lagrangian heuristic and the MIP-LNS on the 58 instances, on a logarithmic scale and against the
+best lower bound known before the search by targets (E9). An asterisk marks the 16 instances whose
+optimum remains unproven.}
+\label{fig:true_gaps}
+\end{figure}
+
+\subsection{Bounds and exact methods}\label{sec:exactres}
+The Lagrangian bound stays on average within $0.07\,\%$ of the best bound in every group, several
+times closer than the LP bound. On the real instance it gives $679.33$ against $660.20$
+(Table~\ref{tab:exact}). The cover inequalities close between 30 and 89\,\% of the distance
+between the two bounds, depending on the group, always less than the cuts that SCIP adds on its own
+(E11). The exact knapsack separation reaches the Lagrangian bound on almost every instance of $b$
+and $e$ and on the real one. It takes, however, up to the 600\,s of the limit, and in $d$ it never
+finishes.
+The Lagrangian bound takes less than a minute.
+
+\begin{table}[ht]
+\centering
+\caption{Mean distance (\%) of the LP and Lagrangian bounds to the best known bound and instances
+solved in 600\,s by SCIP, by SCIP after the fixing and by the branch-and-price with fixing (E7). The
+last column gives the mean share of the pairs that the fixing discards.}
+\label{tab:exact}
+\small
+\begin{tabular}{l r r r r r r r}
+\toprule
+ & & \multicolumn{2}{c}{Bound gap (\%)} & \multicolumn{3}{c}{Solved in 600\,s} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Group & Inst. & LP & Lagrangian & SCIP & SCIP, fixing & B\&P, fixing & Discarded (\%) \\
+\midrule
+$a$ & 6 & 0.047 & 0.000 & 6 & 6 & 6 & 0.0 \\
+$b$ & 6 & 0.483 & 0.063 & 6 & 6 & 6 & 32.9 \\
+$c$ & 15 & 0.353 & 0.040 & 9 & 9 & 7 & 63.8 \\
+$d$ & 15 & 0.095 & 0.022 & 1 & 0 & 2 & 0.0 \\
+$e$ & 15 & 0.128 & 0.018 & 9 & 8 & 7 & 25.2 \\
+real & 1 & 2.855 & 0.040 & 1 & 1 & 0 & 98.8 \\
+\midrule
+Total & 58 & & & 32 & 30 & 28 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The guarantee of Shmoys and Tardos holds on the 58 instances, but their assignment exceeds the
+capacity of many warehouses, 112 of 310 on the real instance. Once repaired, it beats the simple
+rounding on 25 instances and loses on 32 (E12), so the simple rounding was kept.
+
+The fixing depends on the solution it starts from. On the real instance it discards $98.8\,\%$ of
+the pairs and SCIP goes from $88.6$ to $8.8$\,s. In $c$ and $e$ it discards between a quarter and
+two thirds, and in $d$ nothing, although the starts there are between $0.2$ and $1.8\,\%$ above the
+bound, no farther than in $c$ or $e$. On d05100 it discards nothing with a solution of 6388, 34\,\%
+of the pairs with 6360 and 64\,\% with the optimum, 6353. In group $a$ the bound already proves the
+start optimal. The three exact methods together solve 33 instances in 600\,s, and type $d$ stays
+almost entirely open.
+
+Switching off each technique of the branch-and-price one at a time does not change how many of
+eight small instances it solves (E13). The version without any of them is the fastest, 15 against
+30\,s. The limit is the root of the large instances (Figure~\ref{fig:master}). Neither the
+simplex nor the interior point method of HiGHS finishes its linear program in 300\,s on four of
+eight instances, the real one among them. The bundle method computes the same bound on 57 of the 58
+instances in a median of half a second and at most 38\,s, and ends $0.004$ below it on the last one
+(E14). The branch-and-price still needs the solution of that linear program to branch, so with 900
+sellers or more it explores one or two nodes in 600\,s.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_master.png}
+\caption{Time to compute the bound of the root with the simplex method, the interior point method
+and the bundle method, hatched when it did not finish in 300\,s (left), and time of the bundle
+method on the 58 instances by group, with marker size given by the number of sellers (right)
+(E14).}
+\label{fig:master}
+\end{figure}
+
+\subsection{The real instance}\label{sec:real}
+Every method assigns every seller on the real instance (Table~\ref{tab:real}). The mean distance
+per seller goes from $0.65$ with the best constructive solution to $0.62$ at the optimum, and the
+VND alone cuts 3\,\% of the cost in $0.15$\,s. The Lagrangian heuristic reaches $679.8$ in about
+3\,s, $0.03\,\%$ above the optimum, and SCIP with fixing proves the optimum, $679.60$, in $8.8$\,s.
+A one-hour run of the heuristics of the first stage had reached $681.10$, $0.22\,\%$ above it
+(Figure~\ref{fig:map}).
+
+\begin{table}[ht]
+\centering
+\caption{Real instance ($m=310$, $n=1100$), with the cost, the unassigned sellers, the mean
+distance per seller and the time of each method (E6). The ILS and the LNS give the best of five
+seeds and, in parentheses, the mean.}
+\label{tab:real}
+\small
+\begin{tabular}{l r r r r}
+\toprule
+Method & Cost & Unassigned & Mean distance & Time (s) \\
+\midrule
+Best constructive  & 718.0 & 0 & 0.65 & $<0.01$ \\
+Best constructive and VND & 695.5 & 0 & 0.63 & 0.15 \\
+ILS              & 682.3 (683.4) & 0 & 0.62 & 60.0 \\
+LNS              & 682.0 (682.4) & 0 & 0.62 & 60.0 \\
+\midrule
+Lagrangian heuristic and VND & 679.8 & 0 & 0.62 & $\approx3$ \\
+MIP-LNS                    & \textbf{679.6} (679.6) & 0 & 0.62 & 60.0 \\
+SCIP with fixing, optimum proven & \textbf{679.6} & 0 & 0.62 & 8.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.55\linewidth]{fig_map_real.png}
+\caption{Real instance, with the 1100 sellers in red and the 310 warehouses in blue. The gray lines
+join each seller with its warehouse in a heuristic solution of cost $681.10$.}
+\label{fig:map}
+\end{figure}
+
+To measure the slack of the network, the real instance was solved again from the optimum in three
+kinds of scenario (E15, Figure~\ref{fig:sens}). Ten more units of capacity in each of the 15
+warehouses with the largest shadow price save between $0.9$ and $2.3$, at most $0.34\,\%$ of the
+cost, and the shadow price estimates that saving well. Closing one of the 15 most loaded warehouses
+costs between $2.4$ and $20.2$, that is between $0.4$ and 3\,\%, and never leaves a seller out. The
+most critical is warehouse 239, whose closure costs $20.2$ while its shadow price is only $0.08$,
+so the shadow price does not anticipate the cost of a closure. Multiplying every demand by $1.05$,
+$1.10$ and $1.20$ and rounding up raises the total demand by 10, 14 and 24\,\%, since the demands
+are small integers. Every seller still fits, at costs of $721.9$, $744.9$ and $818.4$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_sensitivity.png}
+\caption{Saving of ten more units of capacity in the 15 warehouses with the largest shadow price, as
+the LP estimates it and exact (left), and cost increase when each of the 15 most loaded warehouses
+closes (right) (E15).}
+\label{fig:sens}
+\end{figure}
+
+\subsection{Closing the open instances}\label{sec:open}
+After those experiments 24 instances were still open. Re-fixing during the search doubled the
+instances solved in 300\,s among the 30 that the fixing does not close in 100\,s, from 2 to 4
+(E16). With 120\,s on the 24 open instances, the portfolio was the best of four heuristics, with a
+mean gap of $0.288\,\%$. Those runs lowered the best known solution of 18 of them (E17).
+From those solutions, SCIP with re-fixing closed e40400 and e30900, where the discarded pairs went
+from 45 to 90\,\% and from 51 to 95\,\%. That left 22 open instances, 13 of them of type $d$, all
+within 1\,\% of the bound.
+
+The search by targets then ran on every instance with the same settings, from the best constructive
+solution improved by the VND (Table~\ref{tab:targets}). It had one hour on each of the 22 open
+instances and ten minutes on each of the other 35. It proves the optimum of 6 of the 22, in 13 to 40
+minutes, and lowers the gap of 13 of the other 16. The mean gap of the 22 goes from $0.229$ to
+$0.086\,\%$, and with the real instance the optimum is proven on 42 of the 58 instances. The 35
+instances proven before are proven again, nine in less than a second, 22 in 120 to 220\,s and four
+in 294 to 520\,s. The 120\,s are the share of the portfolio, which it uses up even when the decision
+takes seconds.
+
+\begin{table}[ht]
+\centering
+\caption{Search by targets on the 22 instances open before it, with one hour each, against the best
+bound and solution of the earlier experiments.}
+\label{tab:targets}
+\small
+\begin{tabular}{l r r r r r r}
+\toprule
+ & \multicolumn{3}{c}{Earlier experiments} & \multicolumn{3}{c}{Search by targets} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Instance & Bound & Best & Gap (\%) & Bound & Best & Gap (\%) \\
+\midrule
+c30900 & 9,982 & 9,985 & 0.030 & 9,982 & 9,982 & 0.000 \\
+c60900 & 9,325 & 9,334 & 0.097 & 9,326 & 9,331 & 0.054 \\
+c201600 & 18,802 & 18,807 & 0.027 & 18,802 & 18,807 & 0.027 \\
+c401600 & 17,144 & 17,153 & 0.052 & 17,144 & 17,157 & 0.076 \\
+c801600 & 16,284 & 16,296 & 0.074 & 16,284 & 16,292 & 0.049 \\
+\midrule
+d05200 & 12,741 & 12,747 & 0.047 & 12,742 & 12,742 & 0.000 \\
+d10200 & 12,428 & 12,444 & 0.129 & 12,429 & 12,436 & 0.056 \\
+d10400 & 24,959 & 24,983 & 0.096 & 24,960 & 24,969 & 0.036 \\
+d20100 & 6,182 & 6,185 & 0.049 & 6,184 & 6,210 & 0.420 \\
+d20200 & 12,232 & 12,312 & 0.654 & 12,234 & 12,266 & 0.262 \\
+d20400 & 24,561 & 24,638 & 0.314 & 24,562 & 24,621 & 0.240 \\
+d40400 & 24,350 & 24,578 & 0.936 & 24,350 & 24,418 & 0.279 \\
+d15900 & 55,403 & 55,476 & 0.132 & 55,403 & 55,429 & 0.047 \\
+d30900 & 54,833 & 54,983 & 0.274 & 54,833 & 54,927 & 0.171 \\
+d60900 & 54,551 & 54,884 & 0.610 & 54,551 & 54,592 & 0.075 \\
+d201600 & 97,823 & 97,923 & 0.102 & 97,824 & 97,855 & 0.032 \\
+d401600 & 97,105 & 97,450 & 0.355 & 97,105 & 97,131 & 0.027 \\
+d801600 & 97,034 & 97,579 & 0.562 & 97,034 & 97,083 & 0.050 \\
+\midrule
+e60900 & 100,147 & 100,331 & 0.184 & 100,149 & 100,149 & 0.000 \\
+e201600 & 180,644 & 180,727 & 0.046 & 180,645 & 180,645 & 0.000 \\
+e401600 & 178,293 & 178,516 & 0.125 & 178,293 & 178,293 & 0.000 \\
+e801600 & 176,819 & 177,059 & 0.136 & 176,820 & 176,820 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the open instances with 900 or 1600 sellers, fixing against $\lceil LB\rceil+1$ discards between
+90 and 98\,\% of the pairs, while fixing against the start discards none. Neither solver dominates
+the race. On the large instances of type $e$ SCIP decided every target, on type $d$ the
+branch-and-price did, and on the smaller instances it was mostly the branch-and-price. On the 16
+instances that stay open, time runs out on a target that neither solver decides, and the lower
+bound rises by two units at most. Every solution of the table on those instances comes from the
+portfolio on the reduced instance. From the default start, d20100 and c401600 end above the solutions found before, which
+Appendix~\ref{sec:appendix} keeps.
+
+\subsection{Facility location}\label{sec:flres}
+Four methods ran on each of the 136 instances with 600\,s, 15 at a time, from the best constructive
+solution improved by the VND. They are the compact model, the branch-and-price with fixing at every
+node, the search by targets and cut-and-solve (Table~\ref{tab:fl}). A script checks every solution
+again without the C++ code.
+
+\begin{table}[ht]
+\centering
+\caption{Facility location with 600\,s per instance, with the instances whose optimum each method
+proves, its mean gap and the mean time of the instances it proves. The gap of a run is
+$(UB-LB)/UB$, with its best solution $UB$ and its own lower bound $LB$.}
+\label{tab:fl}
+\small
+\begin{tabular}{l l r r r}
+\toprule
+Set & Method & Proven & Mean gap (\%) & Mean time of the proven (s) \\
+\midrule
+\multirow{4}{*}{Holmberg et al.\ (71)} & Compact model & 71 & 0.000 & 6.5 \\
+ & Branch-and-price & 70 & 0.034 & 22.2 \\
+ & Search by targets & 62 & 0.201 & 92.4 \\
+ & Cut-and-solve & 71 & 0.000 & 15.5 \\
+\midrule
+\multirow{4}{*}{Yang et al.\ (20)} & Compact model & 5 & 2.277 & 213.2 \\
+ & Branch-and-price & 1 & 3.083 & 51.5 \\
+ & Search by targets & 2 & 2.974 & 485.9 \\
+ & Cut-and-solve & 15 & 0.012 & 320.9 \\
+\midrule
+\multirow{4}{*}{TB4 (45)} & Compact model & 17 & 1.041 & 142.0 \\
+ & Branch-and-price & 6 & 3.092 & 247.6 \\
+ & Search by targets & 7 & 3.012 & 426.8 \\
+ & Cut-and-solve & 24 & 7.611 & 166.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Together, the four methods prove the optimum of the 71 instances of Holmberg et al., of 16 of the 20
+of Yang et al.\ and of 30 of the 45 of TB4. Every proven optimum equals the reference value. The
+compact model with the lifted covers closes the first set in $6.5$\,s on average. On the other two
+sets cut-and-solve proves the most instances, and its lower bound stays within $0.1\,\%$ of the
+reference on average.
+
+The weak point of cut-and-solve is the sparse problem. On 19 instances of TB4 it does not finish in
+time. In all of them the dense problem leaves no open warehouse that the others could spare, so the
+sparse problem is a GAP with every warehouse forced open. On 12 of them the run ends with the start
+solution, as on two more where the dense problem does not finish. Those 14 runs have a mean gap of
+$24.4\,\%$, against $0.013\,\%$ for the other 31.
+
+On the 19 instances that stay open, the best lower bound is within $0.08\,\%$ of the reference, so
+the gap comes from the solutions, which end up to $2.8\,\%$ above the best known. On TB4 the runs
+also prove the optimum of six of the 18 instances where the reference of Kong~\cite{kong2021} is a
+lower bound below the best known solution, and that optimum equals the bound. On 50-100-2-5 they
+find $18{,}508$, below the $18{,}517$ of Kong, without proving it.
+
+The covers in the master of the branch-and-price were tested apart, with 300\,s on the same
+instances. On the set of Holmberg et al.\ they lower the mean gap of the root from $0.341$ to
+$0.257\,\%$. The root, however, has to converge in full before each round of cuts, and the search
+takes longer. With them 68 instances of that set are proven instead of 69, and the 68 proven by both
+versions take 1641\,s in total against 1019\,s, so the option stays off.
+
+\begin{table}[ht]
+\centering
+\caption{Kernel search on the 19 instances that the four methods leave open, with 600\,s from the
+same start. It is compared with the reference value, the best known solution and the best bound and
+solution of the four methods, and the better of the last two columns is in bold.}
+\label{tab:kernel}
+\small
+\begin{tabular}{l r r r r r}
+\toprule
+ & & & \multicolumn{2}{c}{Four methods} & \\
+\cmidrule(lr){4-5}
+Instance & Reference & Best known & Best bound & Best solution & Kernel search \\
+\midrule
+Yang 60-300-5 & 30,918.00 & 30,918 & 30,909.00 & \textbf{30,918} & 30,960 \\
+Yang 80-400-1 & 39,318.00 & 39,318 & 39,296.15 & \textbf{39,318} & 40,076 \\
+Yang 80-400-3 & 43,859.00 & 43,859 & 43,826.98 & \textbf{43,859} & 47,287 \\
+Yang 80-400-5 & 43,508.00 & 43,508 & 43,476.59 & \textbf{43,508} & 43,746 \\
+\midrule
+TB4 50-100-2-5 & 18,502.00 & 18,517 & 18,496.90 & \textbf{18,508} & 18,688 \\
+TB4 50-100-3-1 & 16,948.00 & 16,949 & 16,940.94 & \textbf{16,956} & 17,052 \\
+TB4 50-100-3-5 & 14,813.00 & 14,813 & 14,809.17 & \textbf{14,814} & 14,821 \\
+TB4 50-200-2-1 & 25,992.00 & 25,995 & 25,986.21 & 26,418 & \textbf{26,072} \\
+TB4 50-200-2-2 & 25,868.00 & 25,868 & 25,866.60 & 25,879 & \textbf{25,870} \\
+TB4 50-200-2-3 & 26,930.00 & 26,931 & 26,927.74 & 27,689 & \textbf{27,196} \\
+TB4 50-200-2-4 & 25,951.63 & 25,954 & 25,950.83 & \textbf{26,120} & 26,790 \\
+TB4 50-200-2-5 & 25,326.50 & 25,329 & 25,325.92 & 25,748 & \textbf{25,483} \\
+TB4 50-200-3-2 & 22,021.00 & 22,021 & 22,017.63 & 22,238 & \textbf{22,141} \\
+TB4 60-300-2-1 & 34,858.50 & 34,861 & 34,858.26 & 34,899 & \textbf{34,898} \\
+TB4 60-300-2-2 & 36,543.50 & 36,552 & 36,544.14 & \textbf{36,819} & 37,559 \\
+TB4 60-300-2-3 & 34,876.20 & 34,879 & 34,875.37 & \textbf{35,224} & 35,269 \\
+TB4 60-300-2-4 & 34,817.60 & 34,823 & 34,815.49 & \textbf{34,951} & 36,120 \\
+TB4 60-300-2-5 & 37,138.10 & 37,142 & 37,135.78 & \textbf{37,505} & 38,364 \\
+TB4 60-300-3-5 & 28,033.00 & 28,052 & 28,015.31 & 28,601 & \textbf{28,172} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kernel search ran afterwards on those 19 instances, with the same time and start
+(Table~\ref{tab:kernel}). It finds a better solution than the best of the four methods on 7 of them,
+all of TB4, such as 50-200-2-3, from $27{,}689$ to $27{,}196$, and 60-300-3-5, from $28{,}601$ to
+$28{,}172$. On six of those seven, cut-and-solve had ended with the start. It does worse on the
+other 12. On seven of them cut-and-solve was already within $0.1\,\%$ of the bound. The other five are
+50-200-2-4 and the four instances from 60-300-2-2 to 60-300-2-5, whose initial kernel holds 43 to 50
+of the 50 or 60 warehouses, so the restricted models keep most of the problem. Over the 19,
+the mean gap against the best bound is $0.705\,\%$ for the best of the four methods, $1.512\,\%$ for
+kernel search and $0.386\,\%$ for the best of the five.
+
+The corridor method and the semi-Lagrangian ascent were only tried on single instances. The
+semi-Lagrangian ascent proved the optimum of p56 in 20\,s but finished neither 30-200-1 of Yang et
+al.\ nor 50-100-2-1 of TB4 in three minutes. In one minute the corridor method improved the start of
+p56 and of 30-200-1, while on 50-200-2-1 its first model already ran out of time.
+
+%==============================================================================
+\section{Conclusions}\label{sec:concl}
+%==============================================================================
+For ThunderPack, the optimum of the real instance is $679.60$ with every seller assigned, so the
+current network has enough capacity for the current demand. It also has slack, since it absorbs
+24\,\% more demand without leaving a seller out and closing any of its 15 most loaded warehouses
+costs at most 3\,\%. At the optimum the mean distance is $0.62$ per seller. The Lagrangian heuristic
+gives a solution $0.03\,\%$ above the optimum in about 3\,s, and SCIP with fixing proves the optimum
+in $8.8$\,s, so a tool built on them can run during the demand peaks.
+
+Measured only against each other, the metaheuristics of the first stage seemed within 9\,\% of the
+best solution in every group. The lower bounds showed them about 3\,\% above the optimum in $d$ and
+more than 100\,\% above it in $e$. The Lagrangian relaxation was the most useful tool of the
+work. Its bound is better than the linear one and than those of the cuts, and its knapsacks give the
+best starting solutions. The fixing built on it discards most of the problem once the known solution
+is close to the optimum. The search by targets uses that property, and with it the optimum is proven
+on 42 of the 58 instances.
+
+The 16 instances that remain open, 12 of type $d$ and four of type $c$, are within $0.28\,\%$ of
+their bound. On them time runs out on a target that neither SCIP nor the branch-and-price decides,
+and on the largest ones the branch-and-price still needs the linear program of the root to branch.
+
+In facility location the compact model with the lifted covers solves the set of Holmberg et al.\ in
+seconds, and cut-and-solve gives bounds within $0.1\,\%$ of the reference on the larger sets. The
+bounds are no longer the difficulty there, since on the 19 open instances they are within
+$0.08\,\%$ of the reference while the solutions are up to $2.8\,\%$ above the best known. Kernel
+search does well where the sparse problem of cut-and-solve does not finish and badly when its
+initial kernel holds most of the warehouses. Limiting the size of the kernel is the next thing to
+try on the largest instances.
+
+%==============================================================================
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0pt}
+\bibitem{ahuja2004} R.~K. Ahuja, J.~B. Orlin, S.~Pallottino, M.~P. Scaparra and M.~G. Scutellà. A
+  multi-exchange heuristic for the single-source capacitated facility location problem.
+  \emph{Management Science}, 50(6):749--760, 2004.
+\bibitem{avella2010} P.~Avella, M.~Boccia and I.~Vasilyev. A computational study of exact knapsack
+  separation for the generalized assignment problem. \emph{Computational Optimization and
+  Applications}, 45(3):543--555, 2010.
+\bibitem{beasley1990} J.~E. Beasley. OR-Library: distributing test problems by electronic mail.
+  \emph{Journal of the Operational Research Society}, 41(11):1069--1072, 1990.
+\bibitem{beltran2006} C.~Beltran, C.~Tadonki and J.-Ph. Vial. Solving the p-median problem with a
+  semi-Lagrangian relaxation. \emph{Computational Optimization and Applications}, 35(2):239--260,
+  2006.
+\bibitem{benders1983} J.~F. Benders and J.~A.~E.~E. van Nunen. A property of assignment type mixed
+  integer linear programming problems. \emph{Operations Research Letters}, 2(2):47--52, 1983.
+\bibitem{briant2008} O.~Briant, C.~Lemaréchal, Ph.~Meurdesoif, S.~Michel, N.~Perrot and
+  F.~Vanderbeck. Comparison of bundle and classical column generation. \emph{Mathematical
+  Programming}, 113(2):299--344, 2008.
+\bibitem{caserta2020} M.~Caserta and S.~Voß. A general corridor method-based approach for
+  capacitated facility location. \emph{International Journal of Production Research},
+  58(13):3855--3880, 2020.
+\bibitem{climer2006} S.~Climer and W.~Zhang. Cut-and-solve: an iterative search strategy for
+  combinatorial optimization problems. \emph{Artificial Intelligence}, 170(8--9):714--738, 2006.
+\bibitem{fisher1986} M.~L. Fisher, R.~Jaikumar and L.~N. Van Wassenhove. A multiplier adjustment
+  method for the generalized assignment problem. \emph{Management Science}, 32(9):1095--1103,
+  1986.
+\bibitem{gadegaard2018} S.~L. Gadegaard, A.~Klose and L.~R. Nielsen. An improved cut-and-solve
+  algorithm for the single-source capacitated facility location problem. \emph{EURO Journal on
+  Computational Optimization}, 6(1):1--27, 2018.
+\bibitem{gu1998} Z.~Gu, G.~L. Nemhauser and M.~W. Savelsbergh. Lifted cover inequalities for 0-1
+  integer programs: computation. \emph{INFORMS Journal on Computing}, 10(4):427--437, 1998.
+\bibitem{guastaroba2014} G.~Guastaroba and M.~G. Speranza. A heuristic for BILP problems: the
+  single source capacitated facility location problem. \emph{European Journal of Operational
+  Research}, 238(2):438--450, 2014.
+\bibitem{holmberg1999} K.~Holmberg, M.~Rönnqvist and D.~Yuan. An exact algorithm for the
+  capacitated facility location problems with single sourcing. \emph{European Journal of
+  Operational Research}, 113(3):544--559, 1999.
+\bibitem{highs} Q.~Huangfu and J.~A.~J. Hall. Parallelizing the dual revised simplex method.
+  \emph{Mathematical Programming Computation}, 10(1):119--142, 2018. (HiGHS, \url{https://highs.dev}).
+\bibitem{kong2021} Y.~Kong. A matheuristic algorithm for the single-source capacitated facility
+  location problem and its variants. Preprint, arXiv:2112.12974, 2021.
+\bibitem{martello1981} S.~Martello and P.~Toth. An algorithm for the generalized assignment
+  problem. In J.~P. Brans (ed.), \emph{Operational Research '81}, 589--603. North-Holland, 1981.
+\bibitem{posta2012} M.~Posta, J.~A. Ferland and P.~Michelon. An exact method with variable fixing
+  for solving the generalized assignment problem. \emph{Computational Optimization and
+  Applications}, 52(3):629--644, 2012.
+\bibitem{savelsbergh1997} M.~Savelsbergh. A branch-and-price algorithm for the generalized
+  assignment problem. \emph{Operations Research}, 45(6):831--841, 1997.
+\bibitem{scip} SCIP Optimization Suite, version 10.1. \url{https://www.scipopt.org}.
+\bibitem{shmoys1993} D.~B. Shmoys and É.~Tardos. An approximation algorithm for the generalized
+  assignment problem. \emph{Mathematical Programming}, 62:461--474, 1993.
+\bibitem{yagiura2004} M.~Yagiura, T.~Ibaraki and F.~Glover. An ejection chain approach for the
+  generalized assignment problem. \emph{INFORMS Journal on Computing}, 16(2):133--151, 2004.
+\bibitem{yang2012} Z.~Yang, F.~Chu and H.~Chen. A cut-and-solve based algorithm for the
+  single-source capacitated facility location problem. \emph{European Journal of Operational
+  Research}, 221(3):521--532, 2012.
+\end{thebibliography}
+
+%==============================================================================
+\appendix
+\section{Results per instance}\label{sec:appendix}
+%==============================================================================
+\begin{table}[H]
+\centering
+\caption{Best lower bound and best solution of each GAP instance at the end of the work, whether the
+optimum is proven and its gap (\%). The last two columns give the mean gap over five seeds of the LNS
+(E5) and of the MIP-LNS (E9), against the bounds known before the search by targets.}
+\label{tab:appendix}
+\scriptsize
+\begin{tabular}{l r r r r c r r r}
+\toprule
+Instance & $m$ & $n$ & Lower bound & Best solution & Optimum & Gap (\%) & LNS (\%) & MIP-LNS (\%) \\
+\midrule
+a05100 & 5 & 100 & 1,698 & 1,698 & yes & 0.000 & 0.00 & 0.00 \\
+a05200 & 5 & 200 & 3,235 & 3,235 & yes & 0.000 & 0.00 & 0.00 \\
+a10100 & 10 & 100 & 1,360 & 1,360 & yes & 0.000 & 0.00 & 0.00 \\
+a10200 & 10 & 200 & 2,623 & 2,623 & yes & 0.000 & 0.00 & 0.00 \\
+a20100 & 20 & 100 & 1,158 & 1,158 & yes & 0.000 & 0.00 & 0.00 \\
+a20200 & 20 & 200 & 2,339 & 2,339 & yes & 0.000 & 0.04 & 0.00 \\
+\midrule
+b05100 & 5 & 100 & 1,843 & 1,843 & yes & 0.000 & 0.79 & 0.33 \\
+b05200 & 5 & 200 & 3,552 & 3,552 & yes & 0.000 & 0.37 & 0.06 \\
+b10100 & 10 & 100 & 1,407 & 1,407 & yes & 0.000 & 0.03 & 0.00 \\
+b10200 & 10 & 200 & 2,827 & 2,827 & yes & 0.000 & 0.33 & 0.13 \\
+b20100 & 20 & 100 & 1,166 & 1,166 & yes & 0.000 & 0.10 & 0.00 \\
+b20200 & 20 & 200 & 2,339 & 2,339 & yes & 0.000 & 0.24 & 0.00 \\
+\midrule
+c05100 & 5 & 100 & 1,931 & 1,931 & yes & 0.000 & 0.25 & 0.00 \\
+c05200 & 5 & 200 & 3,456 & 3,456 & yes & 0.000 & 0.66 & 0.09 \\
+c10100 & 10 & 100 & 1,402 & 1,402 & yes & 0.000 & 0.24 & 0.27 \\
+c10200 & 10 & 200 & 2,806 & 2,806 & yes & 0.000 & 0.46 & 0.16 \\
+c10400 & 10 & 400 & 5,597 & 5,597 & yes & 0.000 & 0.69 & 0.07 \\
+c20100 & 20 & 100 & 1,243 & 1,243 & yes & 0.000 & 0.39 & 0.16 \\
+c20200 & 20 & 200 & 2,391 & 2,391 & yes & 0.000 & 0.48 & 0.12 \\
+c20400 & 20 & 400 & 4,782 & 4,782 & yes & 0.000 & 0.56 & 0.07 \\
+c40400 & 40 & 400 & 4,244 & 4,244 & yes & 0.000 & 0.47 & 0.12 \\
+c15900 & 15 & 900 & 11,340 & 11,340 & yes & 0.000 & 4.78 & 0.14 \\
+c30900 & 30 & 900 & 9,982 & 9,982 & yes & 0.000 & 0.87 & 0.25 \\
+c60900 & 60 & 900 & 9,326 & 9,331 & no & 0.054 & 0.69 & 0.21 \\
+c201600 & 20 & 1600 & 18,802 & 18,807 & no & 0.027 & 3.10 & 0.10 \\
+c401600 & 40 & 1600 & 17,144 & 17,153 & no & 0.052 & 0.55 & 0.11 \\
+c801600 & 80 & 1600 & 16,284 & 16,292 & no & 0.049 & 0.46 & 0.11 \\
+\midrule
+d05100 & 5 & 100 & 6,353 & 6,353 & yes & 0.000 & 1.30 & 0.44 \\
+d05200 & 5 & 200 & 12,742 & 12,742 & yes & 0.000 & 1.22 & 0.26 \\
+d10100 & 10 & 100 & 6,347 & 6,347 & yes & 0.000 & 2.23 & 0.89 \\
+d10200 & 10 & 200 & 12,429 & 12,436 & no & 0.056 & 2.23 & 0.54 \\
+d10400 & 10 & 400 & 24,960 & 24,969 & no & 0.036 & 1.93 & 0.28 \\
+d20100 & 20 & 100 & 6,184 & 6,185 & no & 0.016 & 3.33 & 1.67 \\
+d20200 & 20 & 200 & 12,234 & 12,266 & no & 0.262 & 3.21 & 1.72 \\
+d20400 & 20 & 400 & 24,562 & 24,621 & no & 0.240 & 2.67 & 0.71 \\
+d40400 & 40 & 400 & 24,350 & 24,418 & no & 0.279 & 3.15 & 1.54 \\
+d15900 & 15 & 900 & 55,403 & 55,429 & no & 0.047 & 4.64 & 1.77 \\
+d30900 & 30 & 900 & 54,833 & 54,927 & no & 0.171 & 3.63 & 1.96 \\
+d60900 & 60 & 900 & 54,551 & 54,592 & no & 0.075 & 2.96 & 3.88 \\
+d201600 & 20 & 1600 & 97,824 & 97,855 & no & 0.032 & 5.77 & 0.89 \\
+d401600 & 40 & 1600 & 97,105 & 97,131 & no & 0.027 & 3.82 & 1.35 \\
+d801600 & 80 & 1600 & 97,034 & 97,083 & no & 0.050 & 2.56 & 3.98 \\
+\midrule
+e05100 & 5 & 100 & 12,681 & 12,681 & yes & 0.000 & 4.72 & 0.13 \\
+e05200 & 5 & 200 & 24,930 & 24,930 & yes & 0.000 & 12.58 & 0.06 \\
+e10100 & 10 & 100 & 11,577 & 11,577 & yes & 0.000 & 6.55 & 1.20 \\
+e10200 & 10 & 200 & 23,307 & 23,307 & yes & 0.000 & 17.16 & 0.17 \\
+e10400 & 10 & 400 & 45,746 & 45,746 & yes & 0.000 & 85.18 & 0.06 \\
+e20100 & 20 & 100 & 8,436 & 8,436 & yes & 0.000 & 6.91 & 2.62 \\
+e20200 & 20 & 200 & 22,379 & 22,379 & yes & 0.000 & 11.44 & 1.07 \\
+e20400 & 20 & 400 & 44,877 & 44,877 & yes & 0.000 & 19.01 & 0.24 \\
+e40400 & 40 & 400 & 44,561 & 44,561 & yes & 0.000 & 10.52 & 1.20 \\
+e15900 & 15 & 900 & 102,421 & 102,421 & yes & 0.000 & 313.25 & 0.11 \\
+e30900 & 30 & 900 & 100,427 & 100,427 & yes & 0.000 & 324.31 & 0.18 \\
+e60900 & 60 & 900 & 100,149 & 100,149 & yes & 0.000 & 105.37 & 1.33 \\
+e201600 & 20 & 1600 & 180,645 & 180,645 & yes & 0.000 & 351.54 & 0.07 \\
+e401600 & 40 & 1600 & 178,293 & 178,293 & yes & 0.000 & 380.77 & 0.20 \\
+e801600 & 80 & 1600 & 176,820 & 176,820 & yes & 0.000 & 234.58 & 0.19 \\
+\midrule
+real & 310 & 1100 & 679.60 & 679.60 & yes & 0.000 & 0.81 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

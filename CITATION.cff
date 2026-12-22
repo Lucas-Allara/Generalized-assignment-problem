@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Generalized assignment problem for first-mile logistics: heuristics, lower bounds and exact methods"
+authors:
+  - family-names: Allara
+    given-names: Lucas
+    affiliation: "Universidad Torcuato Di Tella"
+date-released: 2026-12-22
+license: MIT
+repository-code: "https://github.com/Lucas-Allara/Generalized-assignment-problem"
+abstract: >-
+  Heuristics, lower bounds and exact methods in C++ for the generalized assignment problem, on the
+  assignment of 1100 sellers to 310 warehouses of a logistics startup and on the 57 benchmark
+  instances of groups a to e. It covers constructive heuristics, a VND, an ILS, an LNS and a tabu
+  search with ejection chains, the linear and Lagrangian relaxations with a bundle method,
+  Lagrangian variable fixing, a compact model, a branch-and-cut and a branch-and-price in SCIP, a
+  matheuristic, and the search by targets of Posta, Ferland and Michelon. The same code solves
+  single-source capacitated facility location, with lifted cover inequalities, cut-and-solve, a
+  semi-Lagrangian ascent, kernel search, a corridor method and a multi-exchange local search.
+keywords:
+  - generalized assignment problem
+  - facility location
+  - metaheuristics
+  - Lagrangian relaxation
+  - variable fixing
+  - branch-and-price
+  - column generation
+  - bundle method
+  - cut-and-solve
+  - SCIP
+references:
+  - type: article
+    title: "An exact method with variable fixing for solving the generalized assignment problem"
+    authors:
+      - family-names: Posta
+        given-names: Marius
+      - family-names: Ferland
+        given-names: Jacques A.
+      - family-names: Michelon
+        given-names: Philippe
+    journal: "Computational Optimization and Applications"
+    volume: 52
+    issue: 3
+    start: 629
+    end: 644
+    year: 2012
+    doi: 10.1007/s10589-011-9432-0
+  - type: article
+    title: "A branch-and-price algorithm for the generalized assignment problem"
+    authors:
+      - family-names: Savelsbergh
+        given-names: Martin
+    journal: "Operations Research"
+    volume: 45
+    issue: 6
+    start: 831
+    end: 841
+    year: 1997

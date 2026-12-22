@@ -1,0 +1,10 @@
+start 5305.00
+dense 5242.50: 10 open, 0 forced, 0.00% fixed, sparse N, 1 nodes, 0.12 s
+dense 5242.50: 10 open, 0 forced, 0.00% fixed, sparse N, 1 nodes, 0.11 s
+dense 5244.50: 10 open, 0 forced, 0.00% fixed, sparse N, 1 nodes, 0.25 s
+dense 5244.50: 10 open, 0 forced, 0.00% fixed, sparse N, 1 nodes, 0.26 s
+dense 5258.50: 10 open, 0 forced, 0.00% fixed, sparse N, 1 nodes, 0.28 s
+dense 5258.50: 10 open, 0 forced, 0.00% fixed, sparse N, 1 nodes, 0.28 s
+dense 5297.20: 9 open, 0 forced, 0.00% fixed, sparse N, 1 nodes, 0.30 s
+dense 5302.00: 9 open, 0 forced, 0.00% fixed, sparse S, 1 nodes, 0.15 s
+best 5302.00, bound 5302.00 (optimal), 9 nodes, 1.88 s

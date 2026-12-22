@@ -1,0 +1,14 @@
+start 12960.00
+branch_and_price: 72 duplicate columns, 0 fallback branchings
+branch_and_price: 199 duplicate columns, 0 fallback branchings
+branch_and_price: 160 duplicate columns, 0 fallback branchings
+branch_and_price: 243 duplicate columns, 0 fallback branchings
+branch_and_price: 187 duplicate columns, 0 fallback branchings
+fixing with the start: bound 12229.66, 0.00% of the pairs fixed to 0
+heuristics on the reduced instance of target 12230.00: 12266.00 (720.02 s)
+target 12230.00: M by B, 90.12% fixed, 141 free sellers, 53 nodes, 725.94 s
+target 12231.00: M by B, 85.17% fixed, 180 free sellers, 1352 nodes, 30.63 s
+target 12232.00: M by B, 81.12% fixed, 191 free sellers, 11065 nodes, 205.32 s
+target 12233.00: M by B, 76.58% fixed, 197 free sellers, 211813 nodes, 2484.30 s
+target 12234.00: T by -, 72.25% fixed, 199 free sellers, 8714 nodes, 149.49 s
+best 12266.00, bound 12234.00, 232997 nodes, 3600.12 s

@@ -1,0 +1,7 @@
+start 4303.00
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 198 duplicate columns, 0 fallback branchings
+fixing with the start: bound 4243.45, 8.24% of the pairs fixed to 0
+heuristics on the reduced instance of target 4244.00: 4245.00 (120.00 s)
+target 4244.00: S by C, 95.51% fixed, 289 free sellers, 213 nodes, 139.69 s
+best 4244.00, bound 4244.00 (optimal), 213 nodes, 142.32 s

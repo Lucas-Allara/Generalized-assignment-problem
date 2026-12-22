@@ -1,0 +1,92 @@
+start 58142.00
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+fixing with the start: bound 37209.28, 74.13% of the pairs fixed to 0
+heuristics on the reduced instance of target 37210.00: 37474.00 (120.00 s)
+target 37210.00: M by C, 97.80% fixed, 225 free sellers, 2 nodes, 249.89 s
+target 37211.00: M by C, 97.69% fixed, 229 free sellers, 2 nodes, 10.15 s
+target 37212.00: L by F, 97.56% fixed, 233 free sellers, 0 nodes, 6.64 s
+target 37213.00: M by C, 97.53% fixed, 235 free sellers, 2 nodes, 23.80 s
+target 37214.00: M by C, 97.40% fixed, 241 free sellers, 2 nodes, 8.70 s
+target 37215.00: M by C, 97.30% fixed, 245 free sellers, 2 nodes, 8.92 s
+target 37216.00: M by C, 97.19% fixed, 248 free sellers, 2 nodes, 10.32 s
+target 37217.00: M by C, 97.14% fixed, 251 free sellers, 2 nodes, 8.55 s
+target 37218.00: M by C, 97.27% fixed, 252 free sellers, 2 nodes, 8.94 s
+target 37219.00: M by C, 97.02% fixed, 256 free sellers, 2 nodes, 9.81 s
+target 37220.00: M by C, 96.91% fixed, 266 free sellers, 2 nodes, 9.92 s
+target 37221.00: M by C, 96.86% fixed, 270 free sellers, 2 nodes, 9.32 s
+target 37222.00: M by C, 96.78% fixed, 271 free sellers, 2 nodes, 9.76 s
+target 37223.00: M by C, 96.72% fixed, 273 free sellers, 2 nodes, 11.39 s
+target 37224.00: M by C, 96.66% fixed, 273 free sellers, 2 nodes, 11.18 s
+target 37225.00: M by C, 96.56% fixed, 276 free sellers, 2 nodes, 10.52 s
+target 37226.00: M by C, 96.51% fixed, 279 free sellers, 2 nodes, 10.40 s
+target 37227.00: M by C, 96.38% fixed, 284 free sellers, 2 nodes, 11.52 s
+target 37228.00: M by C, 96.31% fixed, 287 free sellers, 2 nodes, 11.04 s
+target 37229.00: M by C, 96.22% fixed, 289 free sellers, 2 nodes, 12.05 s
+target 37230.00: M by C, 96.13% fixed, 294 free sellers, 2 nodes, 11.92 s
+target 37231.00: M by C, 96.04% fixed, 298 free sellers, 2 nodes, 11.56 s
+target 37232.00: M by C, 95.97% fixed, 301 free sellers, 2 nodes, 11.20 s
+target 37233.00: M by C, 95.92% fixed, 314 free sellers, 2 nodes, 7.95 s
+target 37234.00: M by C, 95.79% fixed, 329 free sellers, 2 nodes, 5.38 s
+target 37235.00: M by C, 95.71% fixed, 332 free sellers, 2 nodes, 3.83 s
+target 37236.00: M by C, 95.63% fixed, 334 free sellers, 2 nodes, 2.86 s
+target 37237.00: M by C, 95.35% fixed, 338 free sellers, 2 nodes, 2.31 s
+target 37238.00: M by C, 95.18% fixed, 348 free sellers, 2 nodes, 1.78 s
+target 37239.00: M by C, 94.53% fixed, 384 free sellers, 2 nodes, 1.52 s
+best 37425.00, bound 37240.00, 58 nodes, 601.38 s

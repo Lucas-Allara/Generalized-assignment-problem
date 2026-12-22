@@ -1,0 +1,22 @@
+start 7919.00
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 0 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+fixing with the start: bound 7905.00, 87.40% of the pairs fixed to 0
+heuristics on the reduced instance of target 7905.00: 7949.00 (120.00 s)
+target 7905.00: M by C, 87.80% fixed, 11 free sellers, 1 nodes, 120.03 s
+target 7906.00: M by C, 87.80% fixed, 12 free sellers, 1 nodes, 0.02 s
+target 7907.00: M by C, 87.80% fixed, 12 free sellers, 1 nodes, 0.02 s
+target 7908.00: M by C, 87.60% fixed, 12 free sellers, 2 nodes, 0.03 s
+target 7909.00: M by C, 87.60% fixed, 12 free sellers, 2 nodes, 0.03 s
+target 7910.00: M by C, 87.60% fixed, 13 free sellers, 2 nodes, 0.04 s
+target 7911.00: M by C, 87.40% fixed, 14 free sellers, 2 nodes, 0.04 s
+target 7912.00: M by C, 87.40% fixed, 14 free sellers, 2 nodes, 0.04 s
+best 7913.00, bound 7913.00 (optimal), 13 nodes, 120.28 s

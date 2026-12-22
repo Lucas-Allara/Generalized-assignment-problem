@@ -1,0 +1,4 @@
+start 32885.00
+dense 32626.42: 11 open, 11 forced, 0.00% fixed, sparse S, 11 nodes, 7.90 s
+dense 32665.68: 11 open, 11 forced, 0.00% fixed, sparse N, 1 nodes, 7.25 s
+best 32643.00, bound 32643.00 (optimal), 15 nodes, 22.34 s

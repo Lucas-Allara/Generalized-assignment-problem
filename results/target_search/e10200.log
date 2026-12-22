@@ -1,0 +1,15 @@
+start 63413.00
+branch_and_price: 35 duplicate columns, 0 fallback branchings
+branch_and_price: 101 duplicate columns, 0 fallback branchings
+branch_and_price: 118 duplicate columns, 0 fallback branchings
+branch_and_price: 90 duplicate columns, 0 fallback branchings
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 70 duplicate columns, 0 fallback branchings
+fixing with the start: bound 23302.05, 27.75% of the pairs fixed to 0
+heuristics on the reduced instance of target 23303.00: 23309.00 (120.00 s)
+target 23303.00: M by B, 85.55% fixed, 77 free sellers, 61 nodes, 122.94 s
+target 23304.00: M by B, 84.20% fixed, 96 free sellers, 86 nodes, 5.36 s
+target 23305.00: M by B, 82.70% fixed, 113 free sellers, 741 nodes, 13.03 s
+target 23306.00: M by B, 81.05% fixed, 128 free sellers, 1313 nodes, 23.51 s
+target 23307.00: S by B, 80.30% fixed, 135 free sellers, 832 nodes, 23.44 s
+best 23307.00, bound 23307.00 (optimal), 3033 nodes, 214.39 s

@@ -1,0 +1,19 @@
+build/
+compile_commands.json
+.cache/
+
+# the environment with SCIP and HiGHS that pixi install creates
+.pixi/
+
+# what the experiments leave between runs and the instances of the synthetic cases
+results/*.partial
+results/synthetic_instances/
+
+# the auxiliary files of LaTeX
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+
+__pycache__/
+*.pyc

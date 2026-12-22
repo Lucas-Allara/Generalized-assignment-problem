@@ -1,0 +1,5 @@
+start 2474.00
+fixing with the start: bound 2390.17, 50.35% of the pairs fixed to 0
+heuristics on the reduced instance of target 2391.00: 2391.00 (120.00 s)
+target 2391.00: S by H, 91.40% fixed, 136 free sellers, 0 nodes, 120.29 s
+best 2391.00, bound 2391.00 (optimal), 0 nodes, 120.99 s

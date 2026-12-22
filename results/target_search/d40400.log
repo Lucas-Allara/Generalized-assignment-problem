@@ -1,0 +1,6 @@
+start 25805.00
+branch_and_price: 33 duplicate columns, 0 fallback branchings
+fixing with the start: bound 24349.50, 0.00% of the pairs fixed to 0
+heuristics on the reduced instance of target 24350.00: 24418.00 (720.00 s)
+target 24350.00: T by -, 94.15% fixed, 284 free sellers, 84855 nodes, 3585.24 s
+best 24418.00, bound 24350.00, 84855 nodes, 3600.74 s

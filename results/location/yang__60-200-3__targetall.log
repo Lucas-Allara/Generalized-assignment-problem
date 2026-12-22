@@ -1,0 +1,136 @@
+start 41043.00
+branch_and_price: 19 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 35 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 21 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 20 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 49 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 85 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 131 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 99 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 78 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 127 duplicate columns, 0 fallback branchings, 2 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 53 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 45 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 79 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 56 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 97 duplicate columns, 0 fallback branchings, 2 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 38 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 207 duplicate columns, 0 fallback branchings, 3 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 60 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 141 duplicate columns, 0 fallback branchings, 2 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 102 duplicate columns, 0 fallback branchings, 2 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 101 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 63 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 240 duplicate columns, 0 fallback branchings, 4 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 311 duplicate columns, 0 fallback branchings, 4 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 157 duplicate columns, 0 fallback branchings, 2 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 269 duplicate columns, 0 fallback branchings, 2 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 170 duplicate columns, 0 fallback branchings, 2 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 171 duplicate columns, 0 fallback branchings, 2 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 277 duplicate columns, 0 fallback branchings, 2 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 321 duplicate columns, 0 fallback branchings, 5 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 220 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 409 duplicate columns, 0 fallback branchings, 5 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 16 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 232 duplicate columns, 0 fallback branchings, 3 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 241 duplicate columns, 0 fallback branchings, 3 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 307 duplicate columns, 0 fallback branchings, 6 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 142 duplicate columns, 0 fallback branchings, 2 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 463 duplicate columns, 0 fallback branchings, 6 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 213 duplicate columns, 0 fallback branchings, 3 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 6 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 155 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 104 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 151 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 176 duplicate columns, 0 fallback branchings, 2 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 160 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 129 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 61 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 6 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 39 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 53 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 118 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 8 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 28 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+WARNING: pricing has been interrupted -- LP of current node is invalid
+branch_and_price: 27 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 37 duplicate columns, 0 fallback branchings, 1 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 114 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 47 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 30 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 170 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 153 duplicate columns, 0 fallback branchings, 3 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 8 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 5 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 15 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+branch_and_price: 114 duplicate columns, 0 fallback branchings, 0 branchings on the opening of a warehouse, 0 cuts in the master
+fixing with the start: bound 27754.53, 34.19% of the pairs fixed to 0
+heuristics on the reduced instance of target 27755.00: 28365.00 (120.00 s)
+target 27755.00: M by C, 97.22% fixed, 104 free sellers, 2 nodes, 125.88 s
+target 27756.00: M by C, 97.13% fixed, 109 free sellers, 3 nodes, 4.25 s
+target 27757.00: M by C, 96.97% fixed, 117 free sellers, 2 nodes, 4.04 s
+target 27758.00: M by C, 96.85% fixed, 116 free sellers, 2 nodes, 2.80 s
+target 27759.00: M by C, 96.70% fixed, 123 free sellers, 3 nodes, 4.17 s
+target 27760.00: M by C, 96.54% fixed, 130 free sellers, 4 nodes, 5.41 s
+target 27761.00: M by B, 96.39% fixed, 139 free sellers, 4 nodes, 5.30 s
+target 27762.00: M by C, 96.29% fixed, 143 free sellers, 4 nodes, 6.00 s
+target 27763.00: M by B, 96.20% fixed, 144 free sellers, 4 nodes, 7.74 s
+target 27764.00: M by C, 96.09% fixed, 146 free sellers, 5 nodes, 2.36 s
+target 27765.00: M by C, 95.92% fixed, 156 free sellers, 3 nodes, 2.48 s
+target 27766.00: M by C, 95.80% fixed, 158 free sellers, 3 nodes, 4.67 s
+target 27767.00: M by C, 95.64% fixed, 161 free sellers, 3 nodes, 3.17 s
+target 27768.00: M by C, 95.41% fixed, 166 free sellers, 3 nodes, 4.11 s
+target 27769.00: M by C, 95.28% fixed, 170 free sellers, 4 nodes, 5.80 s
+target 27770.00: M by C, 95.13% fixed, 171 free sellers, 3 nodes, 2.79 s
+target 27771.00: M by B, 94.97% fixed, 174 free sellers, 8 nodes, 8.85 s
+target 27772.00: M by C, 94.74% fixed, 179 free sellers, 3 nodes, 3.88 s
+target 27773.00: M by C, 94.62% fixed, 182 free sellers, 4 nodes, 3.49 s
+target 27774.00: M by C, 94.45% fixed, 183 free sellers, 4 nodes, 3.98 s
+target 27775.00: M by C, 94.23% fixed, 183 free sellers, 4 nodes, 8.00 s
+target 27776.00: M by C, 94.04% fixed, 179 free sellers, 4 nodes, 6.27 s
+target 27777.00: M by C, 93.89% fixed, 183 free sellers, 10 nodes, 8.06 s
+target 27778.00: M by C, 93.73% fixed, 182 free sellers, 9 nodes, 8.31 s
+target 27779.00: M by B, 93.25% fixed, 188 free sellers, 6 nodes, 9.16 s
+target 27780.00: M by B, 92.99% fixed, 191 free sellers, 6 nodes, 10.20 s
+target 27781.00: M by B, 92.85% fixed, 191 free sellers, 6 nodes, 11.46 s
+target 27782.00: M by C, 92.61% fixed, 192 free sellers, 4 nodes, 9.34 s
+target 27783.00: M by B, 92.40% fixed, 192 free sellers, 6 nodes, 11.69 s
+target 27784.00: M by B, 92.15% fixed, 193 free sellers, 12 nodes, 14.64 s
+target 27785.00: M by C, 92.02% fixed, 194 free sellers, 4 nodes, 8.54 s
+target 27786.00: M by B, 91.78% fixed, 194 free sellers, 12 nodes, 15.26 s
+target 27787.00: M by C, 91.66% fixed, 194 free sellers, 7 nodes, 5.48 s
+target 27788.00: M by C, 91.50% fixed, 194 free sellers, 8 nodes, 11.64 s
+target 27789.00: M by C, 91.38% fixed, 194 free sellers, 6 nodes, 11.31 s
+target 27790.00: M by C, 91.19% fixed, 194 free sellers, 19 nodes, 16.61 s
+target 27791.00: M by C, 90.97% fixed, 194 free sellers, 4 nodes, 10.11 s
+target 27792.00: M by B, 90.80% fixed, 194 free sellers, 14 nodes, 21.60 s
+target 27793.00: M by C, 90.39% fixed, 195 free sellers, 11 nodes, 12.44 s
+target 27794.00: M by C, 90.18% fixed, 194 free sellers, 2 nodes, 4.01 s
+target 27795.00: M by C, 90.03% fixed, 194 free sellers, 2 nodes, 5.96 s
+target 27796.00: M by C, 89.83% fixed, 196 free sellers, 8 nodes, 5.15 s
+target 27797.00: M by C, 89.57% fixed, 197 free sellers, 6 nodes, 4.87 s
+target 27798.00: M by C, 89.39% fixed, 196 free sellers, 10 nodes, 11.20 s
+target 27799.00: M by C, 89.18% fixed, 196 free sellers, 8 nodes, 6.67 s
+target 27800.00: M by C, 89.03% fixed, 196 free sellers, 8 nodes, 5.27 s
+target 27801.00: M by C, 88.78% fixed, 196 free sellers, 11 nodes, 6.53 s
+target 27802.00: M by C, 88.52% fixed, 197 free sellers, 12 nodes, 5.68 s
+target 27803.00: M by C, 88.26% fixed, 198 free sellers, 14 nodes, 6.49 s
+target 27804.00: M by C, 87.96% fixed, 199 free sellers, 18 nodes, 4.65 s
+target 27805.00: M by C, 87.33% fixed, 199 free sellers, 10 nodes, 5.01 s
+target 27806.00: M by C, 87.14% fixed, 199 free sellers, 10 nodes, 4.75 s
+target 27807.00: M by C, 87.05% fixed, 199 free sellers, 14 nodes, 6.22 s
+target 27808.00: M by C, 86.82% fixed, 199 free sellers, 7 nodes, 9.58 s
+target 27809.00: M by C, 86.82% fixed, 199 free sellers, 5 nodes, 12.78 s
+target 27810.00: M by C, 86.46% fixed, 200 free sellers, 22 nodes, 7.73 s
+target 27811.00: M by C, 86.17% fixed, 200 free sellers, 12 nodes, 7.20 s
+target 27812.00: M by C, 85.94% fixed, 200 free sellers, 16 nodes, 7.82 s
+target 27813.00: M by C, 85.70% fixed, 200 free sellers, 14 nodes, 7.42 s
+target 27814.00: M by C, 85.48% fixed, 200 free sellers, 5 nodes, 15.96 s
+target 27815.00: M by C, 85.24% fixed, 200 free sellers, 14 nodes, 5.04 s
+target 27816.00: M by C, 85.00% fixed, 200 free sellers, 22 nodes, 4.03 s
+target 27817.00: M by C, 84.54% fixed, 200 free sellers, 10 nodes, 4.65 s
+target 27818.00: T by -, 84.29% fixed, 200 free sellers, 2 nodes, 2.12 s
+best 28171.00, bound 27818.00, 485 nodes, 601.76 s

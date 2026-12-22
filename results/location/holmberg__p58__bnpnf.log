@@ -1,0 +1,5 @@
+start 37791.00
+branch_and_price: 602 duplicate columns, 0 fallback branchings, 489 branchings on the opening of a warehouse, 0 cuts in the master
+root bound 36564.59, 43336 columns, 0 improvements of the restricted master heuristic
+node fixing: 489 runs, 55694 pairs fixed, 0 nodes solved again, 0 nodes pruned
+best 37749.00, bound 36842.76, 490 nodes, 600.32 s

@@ -1,0 +1,18 @@
+start 21231.00
+dense 21024.34: 17 open, 0 forced, 0.00% fixed, sparse S, 5 nodes, 4.24 s
+dense 21047.70: 17 open, 0 forced, 0.00% fixed, sparse N, 10 nodes, 5.88 s
+dense 21048.71: 17 open, 0 forced, 0.00% fixed, sparse N, 18 nodes, 6.38 s
+dense 21058.55: 18 open, 0 forced, 0.00% fixed, sparse N, 32 nodes, 4.86 s
+dense 21069.68: 18 open, 0 forced, 92.75% fixed, sparse N, 10 nodes, 4.70 s
+dense 21071.11: 17 open, 0 forced, 0.00% fixed, sparse N, 12 nodes, 6.45 s
+dense 21072.89: 18 open, 0 forced, 92.64% fixed, sparse N, 28 nodes, 5.67 s
+dense 21088.97: 17 open, 0 forced, 0.00% fixed, sparse N, 15 nodes, 7.65 s
+dense 21086.47: 18 open, 0 forced, 87.83% fixed, sparse N, 26 nodes, 7.47 s
+dense 21091.64: 17 open, 0 forced, 0.00% fixed, sparse N, 24 nodes, 7.01 s
+dense 21097.49: 17 open, 0 forced, 0.00% fixed, sparse N, 15 nodes, 7.19 s
+dense 21094.20: 17 open, 0 forced, 0.00% fixed, sparse N, 23 nodes, 6.64 s
+dense 21098.91: 17 open, 0 forced, 0.00% fixed, sparse N, 21 nodes, 5.38 s
+dense 21100.02: 18 open, 0 forced, 0.00% fixed, sparse N, 37 nodes, 6.59 s
+dense 21099.86: 18 open, 0 forced, 0.00% fixed, sparse N, 13 nodes, 7.15 s
+dense 21118.61: 18 open, 0 forced, 93.47% fixed, sparse N, 37 nodes, 7.30 s
+best 21103.00, bound 21103.00 (optimal), 337 nodes, 106.98 s

@@ -1,0 +1,5 @@
+start 56751.00
+fixing with the start: bound 54551.00, 0.00% of the pairs fixed to 0
+heuristics on the reduced instance of target 54551.00: 54592.00 (720.00 s)
+target 54551.00: T by -, 94.81% fixed, 749 free sellers, 497144 nodes, 3560.43 s
+best 54592.00, bound 54551.00, 497144 nodes, 3600.59 s

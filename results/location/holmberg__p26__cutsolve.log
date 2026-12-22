@@ -1,0 +1,5 @@
+start 10773.00
+WARNING: Dual bound 10764.4 is larger than the objective of the primal solution 10757.3. The solution might not be optimal.
+dense 10750.21: 8 open, 6 forced, 83.67% fixed, sparse S, 2 nodes, 1.82 s
+dense 10757.32: 8 open, 0 forced, 80.67% fixed, sparse N, 2 nodes, 1.03 s
+best 10771.00, bound 10771.00 (optimal), 5 nodes, 3.02 s

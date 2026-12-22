@@ -1,0 +1,9 @@
+start 8925.00
+WARNING: Dual bound 8872.08 is larger than the objective of the primal solution 8853.46. The solution might not be optimal.
+WARNING: Dual bound 8830.03 is larger than the objective of the primal solution 8807.53. The solution might not be optimal.
+dense 8814.86: 8 open, 8 forced, 0.00% fixed, sparse N, 1 nodes, 0.23 s
+dense 8853.46: 8 open, 8 forced, 0.00% fixed, sparse S, 1 nodes, 0.52 s
+dense 8821.17: 8 open, 8 forced, 0.00% fixed, sparse N, 1 nodes, 0.21 s
+dense 8858.38: 8 open, 8 forced, 0.00% fixed, sparse N, 1 nodes, 0.86 s
+dense 8807.53: 8 open, 8 forced, 0.00% fixed, sparse N, 1 nodes, 0.47 s
+best 8886.00, bound 8886.00 (optimal), 6 nodes, 3.75 s

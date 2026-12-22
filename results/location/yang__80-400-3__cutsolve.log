@@ -1,0 +1,3 @@
+start 61451.00
+dense 43826.98: 13 open, 13 forced, 80.46% fixed, sparse S, 954 nodes, 459.69 s
+best 43859.00, bound 43826.98, 975 nodes, 600.17 s
